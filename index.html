@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hello Taitung｜台東在地嚴選好店與生活管家服務名錄</title>
+  <meta name="description" content="探索台東在地好店！收錄台東職人食堂等在地人氣餐廳、中英文雙語菜單、真實門市照片與一鍵地圖導航。由「生活管家，就醬點！」（寶桑物流生活商行）民間獨立營運。">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="canonical" href="https://hellotaitung.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Hello Taitung｜台東在地嚴選好店與生活服務入口">
+  <meta property="og:description" content="收錄台東在地人氣食堂、實拍菜單與雙語導覽，一鍵查看營業時間、行動支付與 Google 地圖導航。">
+  <meta property="og:url" content="https://hellotaitung.com/">
+  <meta property="og:image" content="https://hellotaitung.com/shokunin/images/real/cover_facade.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --soft: #F4EDE2;
+      --border: #DFD3C0;
+      --ink: #2B241F;
+      --muted: #6C6056;
+      --red: #B82924;
+      --red-hover: #961F1B;
+      --green: #2E6B47;
+      --green-bg: #EBF4EE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      background: var(--red);
+      color: #fff;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+    .brand-text strong { display: block; font-size: 16px; line-height: 1.2; }
+    .brand-text span { display: block; font-size: 12px; color: var(--muted); }
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(26px, 4.5vw, 38px);
+      line-height: 1.3;
+      margin: 0 0 12px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0;
+    }
+    main { padding: 36px 0 56px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px;
+      margin: 0;
+    }
+    .section-head p { margin: 0; font-size: 13px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(43, 36, 31, 0.04);
+    }
+    .card-media {
+      aspect-ratio: 16 / 10;
+      background: var(--soft);
+      overflow: hidden;
+      position: relative;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(43, 36, 31, 0.84);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title h3 {
+      margin: 0;
+      font-size: 20px;
+      font-family: 'Noto Serif TC', serif;
+    }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .card-desc { margin: 0; font-size: 14px; color: var(--ink); }
+    .meta-list {
+      margin: 4px 0 0;
+      padding: 10px 12px;
+      background: var(--soft);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink);
+      list-style: none;
+    }
+    .meta-list li + li { margin-top: 4px; }
+    .actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      flex: 1;
+      min-width: 140px;
+    }
+    .btn-primary:hover { background: var(--red-hover); }
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .placeholder-card {
+      background: var(--soft);
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .placeholder-card h3 {
+      margin: 0;
+      font-size: 18px;
+      font-family: 'Noto Serif TC', serif;
+    }
+    .placeholder-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-legal {
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <span class="brand-mark">Hello Taitung</span>
+        <span class="brand-text">
+          <strong>台東在地好店名錄</strong>
+          <span>生活管家，就醬點！協力建置</span>
+        </span>
+      </a>
+      <a class="btn btn-secondary" href="./shokunin/">職人食堂菜單</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">台東實拍核實 · 中英文雙語好店入口</span>
+      <h1>把台東巷弄裡的認真好店，<br>放進旅客與鄰居的手機裡。</h1>
+      <p class="lead">
+        HelloTaitung.com 專為台東在地實體店家打造清晰、免下載、打開就能看的雙語菜單與門市資訊，支援一鍵 Google 地圖導航與外帶預訂，讓好味道不再被過時資訊耽誤。
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>精選合作店家</h2>
+      <p>點擊「進入專屬官網」可看完整菜單與現場實拍</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-media">
+          <img src="./shokunin/images/real/cover_facade.jpg" alt="台東職人食堂門市正面實拍">
+          <span class="badge">01 · 台東市安慶街</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">
+            <h3>台東 職人食堂</h3>
+            <span class="card-sub">Taitung Shokunin Diner</span>
+          </div>
+          <p class="card-desc">
+            承襲加依軒現點現蒸小籠湯包與手工蒸餃，搭配料多澎湃讚岐烏龍麵、台灣豬燒肉丼與台東知本山泉養殖蒲燒鰻魚飯。
+          </p>
+          <ul class="meta-list">
+            <li><strong>地址：</strong>台東縣台東市中山里安慶街 60 號</li>
+            <li><strong>時間：</strong>11:00–14:30、16:00–20:30（週三公休）</li>
+            <li><strong>支付：</strong>現金、LINE Pay、全支付、TWQR</li>
+            <li><strong>電話：</strong><a href="tel:089342900" style="color:inherit;">089-342900</a></li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="./shokunin/">進入專屬官網</a>
+            <a class="btn btn-secondary" href="./shokunin/#menu">看 53 道雙語菜單</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="placeholder-card">
+        <span class="eyebrow" style="align-self:flex-start;margin-bottom:0;">生活管家 · 在地店家合作招募中</span>
+        <h3>讓你的店也有專屬子目錄好記網址</h3>
+        <p>
+          提供 Google 數位店長日常顧店、真實食材視覺整理、以及中英文手機菜單官網建置。不綁長約、無伺服器負擔，讓在地鄰居與外地遊客一滑就找到你。
+        </p>
+        <p style="font-size:13px;">
+          聯絡信箱：<a href="mailto:chalaw710218@gmail.com" style="color:var(--red);font-weight:700;">chalaw710218@gmail.com</a>
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-legal">
+        本網站由「生活管家，就醬點！」（寶桑物流生活商行｜統一編號 92428282）民間獨立營運，提供台東在地好店資訊與數位店長服務，非政府機關官方網站。
+      </div>
+      <div>
+        聯絡地址：臺東縣臺東市岩灣里新興路 101 巷 101 弄 59 號 1 樓 ｜ © 2026 HelloTaitung.com
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
