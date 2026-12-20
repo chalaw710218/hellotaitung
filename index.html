@@ -57,21 +57,32 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
+      min-width: 0;
       color: var(--ink);
     }
     .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
       background: var(--red);
       color: #fff;
       font-family: 'Noto Serif TC', serif;
       font-weight: 700;
       font-size: 15px;
-      padding: 6px 10px;
+      padding: 0 12px;
       border-radius: 8px;
       letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
     }
-    .brand-text strong { display: block; font-size: 16px; line-height: 1.2; }
-    .brand-text span { display: block; font-size: 12px; color: var(--muted); }
+    .brand-mark:hover { background: var(--red-hover); }
+    .brand-text { min-width: 0; }
+    .brand-text strong { display: block; font-size: 16px; line-height: 1.25; white-space: nowrap; }
+    .brand-text span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; white-space: nowrap; }
+    .nav .btn { white-space: nowrap; flex-shrink: 0; }
     .hero {
       padding: 48px 0 32px;
       border-bottom: 1px solid var(--border);
@@ -115,7 +126,7 @@
     .section-head p { margin: 0; font-size: 13px; color: var(--muted); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
       gap: 20px;
     }
     .card {
@@ -125,6 +136,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
       box-shadow: 0 4px 16px rgba(43, 36, 31, 0.04);
     }
     .card-media {
@@ -159,9 +171,10 @@
     }
     .card-title {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px 8px;
     }
     .card-title h3 {
       margin: 0;
@@ -180,6 +193,28 @@
       list-style: none;
     }
     .meta-list li + li { margin-top: 4px; }
+    .meta-list li.meta-tap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+    }
+    .tap-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 6px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .contact-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 4px;
+      font-size: 14px;
+    }
     .actions {
       margin-top: auto;
       padding-top: 8px;
@@ -191,18 +226,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-height: 48px;
       padding: 10px 16px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
       transition: background-color 0.15s ease;
     }
     .btn-primary {
       background: var(--red);
       color: #fff;
       flex: 1;
-      min-width: 140px;
+      min-width: min(140px, 100%);
     }
     .btn-primary:hover { background: var(--red-hover); }
     .btn-secondary {
@@ -219,6 +256,23 @@
       flex-direction: column;
       justify-content: center;
       gap: 10px;
+      min-width: 0;
+    }
+    @media (max-width: 520px) {
+      .container { padding: 0 14px; }
+      .nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 0;
+      }
+      .brand-mark { font-size: 13px; padding: 0 10px; }
+      .brand-text strong { font-size: 14px; }
+      .brand-text span { font-size: 11px; }
+      .nav .btn { width: 100%; }
+      .btn { flex: 1 1 100%; }
+      .card-body { padding: 16px 16px 18px; }
+      .placeholder-card { padding: 22px 16px; }
     }
     .placeholder-card h3 {
       margin: 0;
@@ -243,13 +297,13 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="./">
-        <span class="brand-mark">Hello Taitung</span>
-        <span class="brand-text">
+      <div class="brand">
+        <a class="brand-mark" href="./" aria-label="Hello Taitung 首頁">Hello Taitung</a>
+        <div class="brand-text">
           <strong>台東在地好店名錄</strong>
           <span>生活管家，就醬點！協力建置</span>
-        </span>
-      </a>
+        </div>
+      </div>
       <a class="btn btn-secondary" href="./shokunin/">職人食堂菜單</a>
     </div>
   </header>
@@ -273,7 +327,15 @@
     <div class="grid">
       <article class="card">
         <div class="card-media">
-          <img src="./shokunin/images/real/cover_facade.jpg" alt="台東職人食堂門市正面實拍">
+          <img
+            src="./shokunin/images/real/cover_facade_800w.jpg"
+            srcset="./shokunin/images/real/cover_facade_480w.jpg 480w, ./shokunin/images/real/cover_facade_800w.jpg 800w, ./shokunin/images/real/cover_facade_1200w.jpg 1200w"
+            sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 1040px) calc(50vw - 32px), 490px"
+            width="800"
+            height="600"
+            loading="eager"
+            decoding="async"
+            alt="台東職人食堂門市正面實拍">
           <span class="badge">01 · 台東市安慶街</span>
         </div>
         <div class="card-body">
@@ -288,7 +350,7 @@
             <li><strong>地址：</strong>台東縣台東市中山里安慶街 60 號</li>
             <li><strong>時間：</strong>11:00–14:30、16:00–20:30（週三公休）</li>
             <li><strong>支付：</strong>現金、LINE Pay、全支付、TWQR</li>
-            <li><strong>電話：</strong><a href="tel:089342900" style="color:inherit;">089-342900</a></li>
+            <li class="meta-tap"><strong>電話：</strong><a class="tap-link" href="tel:089342900" style="color:inherit;">089-342900</a></li>
           </ul>
           <div class="actions">
             <a class="btn btn-primary" href="./shokunin/">進入專屬官網</a>
@@ -303,8 +365,8 @@
         <p>
           提供 Google 數位店長日常顧店、真實食材視覺整理、以及中英文手機菜單官網建置。不綁長約、無伺服器負擔，讓在地鄰居與外地遊客一滑就找到你。
         </p>
-        <p style="font-size:13px;">
-          聯絡信箱：<a href="mailto:chalaw710218@gmail.com" style="color:var(--red);font-weight:700;">chalaw710218@gmail.com</a>
+        <p class="contact-line">
+          <span>聯絡信箱：</span><a class="tap-link" href="mailto:chalaw710218@gmail.com" style="color:var(--red);font-weight:700;">chalaw710218@gmail.com</a>
         </p>
       </aside>
     </div>
