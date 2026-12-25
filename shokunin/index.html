@@ -827,6 +827,10 @@
       gap: 4px;
       flex-wrap: nowrap;
     }
+    @media (min-width: 561px) {
+      .nav-top { flex: 1; }
+      .nav-links { margin-left: 8px; }
+    }
     .nav-links a {
       display: inline-flex;
       align-items: center;
@@ -1148,9 +1152,74 @@
       }
       .cat-banner img { height: 220px; }
     }
+
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      min-width: 54px;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .lang-btn:hover { background: var(--surface); }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+    html[lang="en"] .item-names {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    html[lang="en"] .item-en {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0;
+      line-height: 1.3;
+    }
+    html[lang="en"] .item-zh {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .allergy-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
     @media (max-width: 560px) {
       .wrap { padding: 0 14px; }
       .nav { flex-direction: column; align-items: stretch; gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+      .nav-top { width: 100%; }
       .nav-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
       .nav-links a { justify-content: center; padding: 0 4px; font-size: 15px; }
       .cta-row .btn { width: 100%; }
@@ -1160,15 +1229,21 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要內容</a>
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主要內容</a>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top">職人食堂</a>
-      <nav class="nav-links" aria-label="主導覽">
-        <a href="#menu">菜單</a>
-        <a href="#menu-photos">紙本照</a>
-        <a href="#space">環境</a>
-        <a href="#visit">位置</a>
+      <div class="nav-top">
+        <a class="brand" href="#top" data-i18n="brand">職人食堂</a>
+        <div class="lang-switch" role="group" aria-label="切換語言 / Switch language">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="主導覽" data-i18n-aria="nav_aria">
+        <a href="#menu" data-i18n="nav_menu">菜單</a>
+        <a href="#menu-photos" data-i18n="nav_photos">紙本照</a>
+        <a href="#space" data-i18n="nav_space">環境</a>
+        <a href="#visit" data-i18n="nav_visit">位置</a>
       </nav>
     </div>
   </header>
@@ -1177,12 +1252,12 @@
     <section class="surface" id="top" aria-labelledby="hero-h1">
       <div class="wrap hero-grid">
         <div>
-          <h1 id="hero-h1">台東安慶街 60 號，現蒸湯包、燒肉烏龍麵與蒲燒鰻魚丼</h1>
-          <p class="sec-lead">承襲加依軒現點現蒸小籠湯包、手工蒸餃與蒸滿足組合餐，搭配讚岐燒肉烏龍麵、台灣豬厚切氣炸豬排與台東知本山泉黑鰻丼。</p>
-          <p class="hero-meta">11:00–14:30（最後進場 14:00）・16:00–20:30（最後進場 20:00）・星期三固定公休</p>
+          <h1 id="hero-h1" data-i18n="hero_h1">台東安慶街 60 號，現蒸湯包、燒肉烏龍麵與蒲燒鰻魚丼</h1>
+          <p class="sec-lead" data-i18n="hero_lead">承襲加依軒現點現蒸小籠湯包、手工蒸餃與蒸滿足組合餐，搭配讚岐燒肉烏龍麵、台灣豬厚切氣炸豬排與台東知本山泉黑鰻丼。</p>
+          <p class="hero-meta" data-i18n="hero_meta">11:00–14:30（最後進場 14:00）・16:00–20:30（最後進場 20:00）・星期三固定公休</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#menu">看 53 道雙語菜單</a>
-            <a class="btn btn-secondary" href="#visit">地址與電話</a>
+            <a class="btn btn-primary" href="#menu" data-i18n="hero_cta1">看 53 道雙語菜單</a>
+            <a class="btn btn-secondary" href="#visit" data-i18n="hero_cta2">地址與電話</a>
           </div>
         </div>
         <figure class="photo-frame">
@@ -1201,23 +1276,23 @@
 
     <section id="highlights" aria-labelledby="hl-h2">
       <div class="wrap">
-        <h2 id="hl-h2">門市招牌三款</h2>
-        <p class="sec-lead">所有品項皆為現場現點現做，以下為熟客常點代表。</p>
+        <h2 id="hl-h2" data-i18n="hl_h2">門市招牌三款</h2>
+        <p class="sec-lead" data-i18n="hl_lead">所有品項皆為現場現點現做，以下為熟客常點代表。</p>
         <div class="highlights-grid">
           <article class="highlight-card">
-            <h3>蒲燒鰻魚丼</h3>
+            <h3 data-i18n="hl1_title">蒲燒鰻魚丼</h3>
             <p class="highlight-price">$385</p>
-            <p>嚴選台東知本山泉室內無毒養殖黑鰻，無土味無細刺，肉質細嫩。</p>
+            <p data-i18n="hl1_desc">嚴選台東知本山泉室內無毒養殖黑鰻，無土味無細刺，肉質細嫩。</p>
           </article>
           <article class="highlight-card">
-            <h3>職人燒肉丼（牛五花）</h3>
+            <h3 data-i18n="hl2_title">職人燒肉丼（牛五花）</h3>
             <p class="highlight-price">$170</p>
-            <p>炙燒牛五花搭泡菜、胡麻青花菜、筍絲與荷包蛋，飯量免費調整。</p>
+            <p data-i18n="hl2_desc">炙燒牛五花搭泡菜、胡麻青花菜、筍絲與荷包蛋，飯量免費調整。</p>
           </article>
           <article class="highlight-card">
-            <h3>小籠湯包（8 粒）</h3>
+            <h3 data-i18n="hl3_title">小籠湯包（8 粒）</h3>
             <p class="highlight-price">$80</p>
-            <p>承襲加依軒手藝現蒸約 8–10 分鐘，皮薄餡實附嫩薑絲與醋醬油。</p>
+            <p data-i18n="hl3_desc">承襲加依軒手藝現蒸約 8–10 分鐘，皮薄餡實附嫩薑絲與醋醬油。</p>
           </article>
         </div>
       </div>
@@ -1225,17 +1300,17 @@
 
     <section class="surface" id="menu" aria-labelledby="menu-h2">
       <div class="wrap">
-        <h2 id="menu-h2">完整中英文雙語菜單（53 道）</h2>
-        <p class="sec-lead">全部 53 道菜名、英文名稱與價格直接寫入靜態網頁，免開 JavaScript 也可完整檢視；若需快速篩選可使用下方分類按鈕或關鍵字搜尋。</p>
+        <h2 id="menu-h2" data-i18n="menu_h2">完整中英文雙語菜單（53 道）</h2>
+        <p class="sec-lead" data-i18n="menu_lead">全部 53 道菜名、英文名稱與價格直接寫入靜態網頁，免開 JavaScript 也可完整檢視；若需快速篩選可使用下方分類按鈕或關鍵字搜尋。</p>
 
         <div class="menu-controls">
-          <div class="filter-bar" role="group" aria-label="菜單分類篩選">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部 53</button> <button type="button" class="filter-btn" data-filter="popular" aria-pressed="false">人氣推薦</button> <button type="button" class="filter-btn" data-filter="donburi" aria-pressed="false">丼飯 15</button> <button type="button" class="filter-btn" data-filter="udon" aria-pressed="false">烏龍麵 9</button> <button type="button" class="filter-btn" data-filter="dumplings" aria-pressed="false">湯包蒸物 12</button> <button type="button" class="filter-btn" data-filter="dimsum" aria-pressed="false">港點 7</button> <button type="button" class="filter-btn" data-filter="combos" aria-pressed="false">組合餐 6</button> <button type="button" class="filter-btn" data-filter="soups" aria-pressed="false">湯品甜點 4</button>
+          <div class="filter-bar" role="group" aria-label="菜單分類篩選" data-i18n-aria="filter_aria">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="f_all">全部 53</button> <button type="button" class="filter-btn" data-filter="popular" aria-pressed="false" data-i18n="f_pop">人氣推薦</button> <button type="button" class="filter-btn" data-filter="donburi" aria-pressed="false" data-i18n="f_donburi">丼飯 15</button> <button type="button" class="filter-btn" data-filter="udon" aria-pressed="false" data-i18n="f_udon">烏龍麵 9</button> <button type="button" class="filter-btn" data-filter="dumplings" aria-pressed="false" data-i18n="f_dump">湯包蒸物 12</button> <button type="button" class="filter-btn" data-filter="dimsum" aria-pressed="false" data-i18n="f_dimsum">港點 7</button> <button type="button" class="filter-btn" data-filter="combos" aria-pressed="false" data-i18n="f_combos">組合餐 6</button> <button type="button" class="filter-btn" data-filter="soups" aria-pressed="false" data-i18n="f_soups">湯品甜點 4</button>
           </div>
           <div class="search-row">
-            <label for="menu-search" style="font-size:16px;font-weight:600;">搜尋菜名：</label>
-            <input id="menu-search" class="search-input" type="search" placeholder="例：鰻魚、湯包、素食、udon">
-            <button type="button" id="search-clear" class="btn btn-secondary">清除</button>
+            <label for="menu-search" style="font-size:16px;font-weight:600;" data-i18n="search_label">搜尋菜名：</label>
+            <input id="menu-search" class="search-input" type="search" placeholder="例：鰻魚、湯包、素食、udon" data-i18n-placeholder="search_ph">
+            <button type="button" id="search-clear" class="btn btn-secondary" data-i18n="search_clear">清除</button>
             <span id="menu-count" class="search-count" aria-live="polite">顯示 53 道</span>
           </div>
         </div>
@@ -1243,8 +1318,8 @@
         <div id="menu-groups">
       <div class="menu-group" data-group="donburi">
         <div class="menu-group-head">
-          <h3>職人丼飯系列</h3>
-          <span>RICE / DONBURI（15 道）</span>
+          <h3 data-i18n="grp_donburi_h">職人丼飯系列</h3>
+          <span data-i18n="grp_donburi_s">RICE / DONBURI（15 道）</span>
         </div>
         <div class="cat-banner">
           <img
@@ -1257,9 +1332,9 @@
             decoding="async"
             alt="職人燒肉丼飯門市實拍出餐照，深黑丼碗內盛裝炙燒肉片、韓式泡菜、胡麻青花菜、筍絲與荷包蛋">
           <div class="cat-banner-copy">
-            <h4>黑色深丼碗現做盛裝・飯量免費調整</h4>
-            <p>標準附炙燒／現煮主菜、韓式泡菜、翠綠青花菜佐胡麻醬、海苔絲、脆筍絲、淋醬油膏煎荷包蛋與芝麻蔥花（依品項微調）。</p>
-            <p class="cat-rules">加肉規則：豬肉 +$80、牛肉 +$90、羊肉 +$95｜飯量免費多／少｜可免費加特製辣醬｜飲料銅板加購 $5–$10</p>
+            <h4 data-i18n="ban_donburi_h">黑色深丼碗現做盛裝・飯量免費調整</h4>
+            <p data-i18n="ban_donburi_p">標準附炙燒／現煮主菜、韓式泡菜、翠綠青花菜佐胡麻醬、海苔絲、脆筍絲、淋醬油膏煎荷包蛋與芝麻蔥花（依品項微調）。</p>
+            <p class="cat-rules" data-i18n="ban_donburi_r">加肉規則：豬肉 +$80、牛肉 +$90、羊肉 +$95｜飯量免費多／少｜可免費加特製辣醬｜飲料銅板加購 $5–$10</p>
           </div>
         </div>
         <ul class="menu-list">
@@ -1271,8 +1346,8 @@
               </div>
               <div class="item-price">$160</div>
             </div>
-            <div class="item-sub">肉加倍 $240 (+80)</div>
-            <p class="item-desc">炙燒醬香豬五花鋪飯，附泡菜、胡麻青花菜、筍絲與煎荷包蛋；可選特製辣醬。</p>
+            <div class="item-sub" data-sub-en="Double Meat $240 (+80)">肉加倍 $240 (+80)</div>
+            <p class="item-desc" data-desc-en="Flame-seared glazed pork belly over rice with kimchi, sesame broccoli, bamboo shoots, and fried egg. House chili sauce available.">炙燒醬香豬五花鋪飯，附泡菜、胡麻青花菜、筍絲與煎荷包蛋；可選特製辣醬。</p>
             
           </li>
           <li class="menu-item" data-cat="donburi" data-pop="1" data-search="職人燒肉丼（牛五花） Yakiniku And Rice (Beef) 招牌人氣炙燒牛五花，油花鮮嫩下飯；可免費調整飯量與勾選特製辣醬。 肉加倍 $260 (+90)">
@@ -1283,9 +1358,9 @@
               </div>
               <div class="item-price">$170</div>
             </div>
-            <div class="item-sub">肉加倍 $260 (+90)</div>
-            <p class="item-desc">招牌人氣炙燒牛五花，油花鮮嫩下飯；可免費調整飯量與勾選特製辣醬。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $260 (+90)">肉加倍 $260 (+90)</div>
+            <p class="item-desc" data-desc-en="Signature seared beef belly over rice, juicy and savory. Free rice portion adjustment and optional house chili sauce.">招牌人氣炙燒牛五花，油花鮮嫩下飯；可免費調整飯量與勾選特製辣醬。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-search="職人燒肉丼（羊肉） Yakiniku And Rice (Lamb) 彈牙不乾柴的香煎羊肉片，老饕常點回訪款；可選特製辣醬。 肉加倍 $265 (+95)">
             <div class="item-top">
@@ -1295,8 +1370,8 @@
               </div>
               <div class="item-price">$170</div>
             </div>
-            <div class="item-sub">肉加倍 $265 (+95)</div>
-            <p class="item-desc">彈牙不乾柴的香煎羊肉片，老饕常點回訪款；可選特製辣醬。</p>
+            <div class="item-sub" data-sub-en="Double Meat $265 (+95)">肉加倍 $265 (+95)</div>
+            <p class="item-desc" data-desc-en="Tender pan-seared lamb slices with savory glaze, a regular favorite. Optional house chili sauce.">彈牙不乾柴的香煎羊肉片，老饕常點回訪款；可選特製辣醬。</p>
             
           </li>
           <li class="menu-item" data-cat="donburi" data-search="職人泡菜燒肉丼（豬五花） Kimchi Yakiniku And Rice (Pork) 微辣微甜韓式泡菜與醬香豬五花快炒拌飯，開胃滿足。 肉加倍 $250 (+80)">
@@ -1307,9 +1382,9 @@
               </div>
               <div class="item-price">$170</div>
             </div>
-            <div class="item-sub">肉加倍 $250 (+80)</div>
-            <p class="item-desc">微辣微甜韓式泡菜與醬香豬五花快炒拌飯，開胃滿足。</p>
-            <div class="item-tags"><span class="tag tag-spicy">微辣</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $250 (+80)">肉加倍 $250 (+80)</div>
+            <p class="item-desc" data-desc-en="Mildly spicy and sweet Korean kimchi stir-fried with glazed pork belly over steamed rice.">微辣微甜韓式泡菜與醬香豬五花快炒拌飯，開胃滿足。</p>
+            <div class="item-tags"><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-pop="1" data-search="職人泡菜燒肉丼（牛五花） Kimchi Yakiniku And Rice (Beef) 鮮嫩牛五花佐爽脆韓式泡菜，酸香微辣超下飯。 肉加倍 $265 (+90)">
             <div class="item-top">
@@ -1319,9 +1394,9 @@
               </div>
               <div class="item-price">$175</div>
             </div>
-            <div class="item-sub">肉加倍 $265 (+90)</div>
-            <p class="item-desc">鮮嫩牛五花佐爽脆韓式泡菜，酸香微辣超下飯。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span><span class="tag tag-spicy">微辣</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $265 (+90)">肉加倍 $265 (+90)</div>
+            <p class="item-desc" data-desc-en="Tender beef belly paired with crisp Korean kimchi for a tangy, mildly spicy rice bowl.">鮮嫩牛五花佐爽脆韓式泡菜，酸香微辣超下飯。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-search="職人泡菜燒肉丼（羊肉） Kimchi Yakiniku And Rice (Lamb) 香煎羊肉片搭配韓式泡菜，濃郁帶勁。 肉加倍 $270 (+95)">
             <div class="item-top">
@@ -1331,9 +1406,9 @@
               </div>
               <div class="item-price">$175</div>
             </div>
-            <div class="item-sub">肉加倍 $270 (+95)</div>
-            <p class="item-desc">香煎羊肉片搭配韓式泡菜，濃郁帶勁。</p>
-            <div class="item-tags"><span class="tag tag-spicy">微辣</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $270 (+95)">肉加倍 $270 (+95)</div>
+            <p class="item-desc" data-desc-en="Pan-seared lamb paired with Korean kimchi for a rich, bold flavor.">香煎羊肉片搭配韓式泡菜，濃郁帶勁。</p>
+            <div class="item-tags"><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-pop="1" data-search="職人雞腿親子丼 Oyakodon 鮮嫩去骨雞腿肉與滑嫩蛋液溫潤燉煮，家常暖胃經典。 肉加倍 $260">
             <div class="item-top">
@@ -1343,8 +1418,8 @@
               </div>
               <div class="item-price">$180</div>
             </div>
-            <div class="item-sub">肉加倍 $260</div>
-            <p class="item-desc">鮮嫩去骨雞腿肉與滑嫩蛋液溫潤燉煮，家常暖胃經典。</p>
+            <div class="item-sub" data-sub-en="Double Meat $260">肉加倍 $260</div>
+            <p class="item-desc" data-desc-en="Tender boneless chicken thigh simmered with silky egg over rice—warm and comforting.">鮮嫩去骨雞腿肉與滑嫩蛋液溫潤燉煮，家常暖胃經典。</p>
             
           </li>
           <li class="menu-item" data-cat="donburi" data-search="泰式酸辣雞腿飯（酸辣） Thai Spicy and Sour Chicken Thigh Steak Rice 香煎雞腿排淋上開胃泰式酸辣醬，酸香清爽。 肉加倍 $260">
@@ -1355,9 +1430,9 @@
               </div>
               <div class="item-price">$180</div>
             </div>
-            <div class="item-sub">肉加倍 $260</div>
-            <p class="item-desc">香煎雞腿排淋上開胃泰式酸辣醬，酸香清爽。</p>
-            <div class="item-tags"><span class="tag tag-spicy">微辣</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $260">肉加倍 $260</div>
+            <p class="item-desc" data-desc-en="Pan-seared chicken thigh steak topped with bright Thai sweet-and-spicy tangy sauce.">香煎雞腿排淋上開胃泰式酸辣醬，酸香清爽。</p>
+            <div class="item-tags"><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-search="秘製鹹豬肉丼 Salted Pork and Rice 獨家醃漬秘製鹹豬肉切片煎香，鹹香夠味超配白飯。 肉加倍 $285">
             <div class="item-top">
@@ -1367,9 +1442,9 @@
               </div>
               <div class="item-price">$200</div>
             </div>
-            <div class="item-sub">肉加倍 $285</div>
-            <p class="item-desc">獨家醃漬秘製鹹豬肉切片煎香，鹹香夠味超配白飯。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $285">肉加倍 $285</div>
+            <p class="item-desc" data-desc-en="House-cured Taiwanese salted pork sliced and pan-seared until fragrant—great with rice.">獨家醃漬秘製鹹豬肉切片煎香，鹹香夠味超配白飯。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-search="黑胡椒豬排飯（厚切） Black Pepper Pork Steak Rice 厚切豬排佐香濃黑胡椒醬，紮實飽足。 肉加倍 $300">
             <div class="item-top">
@@ -1379,8 +1454,8 @@
               </div>
               <div class="item-price">$210</div>
             </div>
-            <div class="item-sub">肉加倍 $300</div>
-            <p class="item-desc">厚切豬排佐香濃黑胡椒醬，紮實飽足。</p>
+            <div class="item-sub" data-sub-en="Double Meat $300">肉加倍 $300</div>
+            <p class="item-desc" data-desc-en="Thick-cut pork chop glazed with rich black pepper sauce for a hearty meal.">厚切豬排佐香濃黑胡椒醬，紮實飽足。</p>
             
           </li>
           <li class="menu-item" data-cat="donburi" data-pop="1" data-search="日式氣炸豬排飯（厚切） Japanese Pork Steak Rice 嚴選台灣國產豬厚切氣炸，外酥內嫩不油膩。 肉加倍 $300">
@@ -1391,9 +1466,9 @@
               </div>
               <div class="item-price">$210</div>
             </div>
-            <div class="item-sub">肉加倍 $300</div>
-            <p class="item-desc">嚴選台灣國產豬厚切氣炸，外酥內嫩不油膩。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span><span class="tag tag-veg">台灣豬</span></div>
+            <div class="item-sub" data-sub-en="Double Meat $300">肉加倍 $300</div>
+            <p class="item-desc" data-desc-en="Thick-cut Taiwanese pork chop, air-fried crisp outside and juicy inside without excess oil.">嚴選台灣國產豬厚切氣炸，外酥內嫩不油膩。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span><span class="tag tag-veg" data-tag-en="Taiwan Pork">台灣豬</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-search="日式咖哩氣炸豬排飯 Japanese Curry Air-Fried Pork Steak Rice 香濃日式咖哩醬搭配厚切台灣豬氣炸豬排，雙重飽足。 台灣豬厚切＋咖哩">
             <div class="item-top">
@@ -1403,9 +1478,9 @@
               </div>
               <div class="item-price">$300</div>
             </div>
-            <div class="item-sub">台灣豬厚切＋咖哩</div>
-            <p class="item-desc">香濃日式咖哩醬搭配厚切台灣豬氣炸豬排，雙重飽足。</p>
-            <div class="item-tags"><span class="tag tag-veg">台灣豬</span></div>
+            <div class="item-sub" data-sub-en="Thick-Cut Taiwan Pork + Curry">台灣豬厚切＋咖哩</div>
+            <p class="item-desc" data-desc-en="Rich Japanese curry paired with thick-cut air-fried Taiwanese pork chop for double satisfaction.">香濃日式咖哩醬搭配厚切台灣豬氣炸豬排，雙重飽足。</p>
+            <div class="item-tags"><span class="tag tag-veg" data-tag-en="Taiwan Pork">台灣豬</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-search="樹子鱈魚（扁鱈）飯 Steamed Cod with Cordia Dichotoma 古早味破布子清蒸扁鱈，魚肉細緻鮮甜。 二片 $360">
             <div class="item-top">
@@ -1415,8 +1490,8 @@
               </div>
               <div class="item-price">$230</div>
             </div>
-            <div class="item-sub">二片 $360</div>
-            <p class="item-desc">古早味破布子清蒸扁鱈，魚肉細緻鮮甜。</p>
+            <div class="item-sub" data-sub-en="2 Fillets $360">二片 $360</div>
+            <p class="item-desc" data-desc-en="Steamed halibut with traditional pickled cordia berries—delicate, tender, and naturally sweet.">古早味破布子清蒸扁鱈，魚肉細緻鮮甜。</p>
             
           </li>
           <li class="menu-item" data-cat="donburi" data-search="法式烤豬排飯 French-Style Roasted Pork Chop Rice 豪邁台灣戰斧豬排香烤鎖汁，肉香撲鼻。 二支 $300">
@@ -1427,9 +1502,9 @@
               </div>
               <div class="item-price">$210</div>
             </div>
-            <div class="item-sub">二支 $300</div>
-            <p class="item-desc">豪邁台灣戰斧豬排香烤鎖汁，肉香撲鼻。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span><span class="tag tag-veg">台灣戰斧</span></div>
+            <div class="item-sub" data-sub-en="2 Chops $300">二支 $300</div>
+            <p class="item-desc" data-desc-en="Roasted Taiwanese tomahawk pork chop seared to lock in rich, savory juices.">豪邁台灣戰斧豬排香烤鎖汁，肉香撲鼻。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span><span class="tag tag-veg" data-tag-en="Taiwan Tomahawk">台灣戰斧</span></div>
           </li>
           <li class="menu-item" data-cat="donburi" data-pop="1" data-search="蒲燒鰻魚丼 Grilled Eel Rice 嚴選台東知本山泉室內無毒養殖黑鰻，無土味無細刺、肉質彈潤，美食雜誌一致推薦。 知本山泉無毒黑鰻">
             <div class="item-top">
@@ -1439,16 +1514,16 @@
               </div>
               <div class="item-price">$385</div>
             </div>
-            <div class="item-sub">知本山泉無毒黑鰻</div>
-            <p class="item-desc">嚴選台東知本山泉室內無毒養殖黑鰻，無土味無細刺、肉質彈潤，美食雜誌一致推薦。</p>
-            <div class="item-tags"><span class="tag tag-rec">鎮店大推</span></div>
+            <div class="item-sub" data-sub-en="Chihben Spring-Water Black Eel">知本山泉無毒黑鰻</div>
+            <p class="item-desc" data-desc-en="Premium indoor spring-water black eel from Chihben, Taitung—clean taste, no fine bones, tender texture.">嚴選台東知本山泉室內無毒養殖黑鰻，無土味無細刺、肉質彈潤，美食雜誌一致推薦。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Signature">鎮店大推</span></div>
           </li>
         </ul>
       </div>
       <div class="menu-group" data-group="udon">
         <div class="menu-group-head">
-          <h3>燒肉烏龍麵系列</h3>
-          <span>UDON（9 道）</span>
+          <h3 data-i18n="grp_udon_h">燒肉烏龍麵系列</h3>
+          <span data-i18n="grp_udon_s">UDON（9 道）</span>
         </div>
         <div class="cat-banner">
           <img
@@ -1461,9 +1536,9 @@
             decoding="async"
             alt="職人讚岐燒肉烏龍麵門市實拍出餐照，粗陶黑碗內含燒肉片、鮮蝦、蟹味棒、半顆水煮蛋、貢丸與高麗菜">
           <div class="cat-banner-copy">
-            <h4>深黑粗陶拉麵碗・料多實在雪平鍋現煮</h4>
-            <p>含 Q 彈讚岐烏龍麵、現煎燒肉片、蟹味棒、半顆水煮蛋、貢丸、帶殼鮮蝦、高麗菜與翠綠蔥花（素食款為鮮菇時蔬）。</p>
-            <p class="cat-rules">加肉：豬 +$80 / 牛 +$90 / 羊 +$95｜加蛋 +$15｜加麵 +$30｜換鍋燒意麵 -$10｜換冬粉 -$10</p>
+            <h4 data-i18n="ban_udon_h">深黑粗陶拉麵碗・料多實在雪平鍋現煮</h4>
+            <p data-i18n="ban_udon_p">含 Q 彈讚岐烏龍麵、現煎燒肉片、蟹味棒、半顆水煮蛋、貢丸、帶殼鮮蝦、高麗菜與翠綠蔥花（素食款為鮮菇時蔬）。</p>
+            <p class="cat-rules" data-i18n="ban_udon_r">加肉：豬 +$80 / 牛 +$90 / 羊 +$95｜加蛋 +$15｜加麵 +$30｜換鍋燒意麵 -$10｜換冬粉 -$10</p>
           </div>
         </div>
         <ul class="menu-list">
@@ -1475,8 +1550,8 @@
               </div>
               <div class="item-price">$160 / $170</div>
             </div>
-            <div class="item-sub">豬 $160・牛/羊 $170</div>
-            <p class="item-desc">清甜現煮柴魚高湯，搭配鮮蝦、燒肉、半蛋與高麗菜；可換意麵／冬粉 -$10。</p>
+            <div class="item-sub" data-sub-en="Pork $160 · Beef/Lamb $170">豬 $160・牛/羊 $170</div>
+            <p class="item-desc" data-desc-en="Light bonito broth with shrimp, seared meat, half egg, and cabbage. Swap for egg noodles or vermicelli (-$10).">清甜現煮柴魚高湯，搭配鮮蝦、燒肉、半蛋與高麗菜；可換意麵／冬粉 -$10。</p>
             
           </li>
           <li class="menu-item" data-cat="udon" data-search="沙茶烏龍麵 Classic Shacha Sauce Udon 古早味沙茶濃郁飄香，經典台式家常湯頭；可加蛋 +$15、加麵 +$30。 豬 $170・牛/羊 $175">
@@ -1487,8 +1562,8 @@
               </div>
               <div class="item-price">$170 / $175</div>
             </div>
-            <div class="item-sub">豬 $170・牛/羊 $175</div>
-            <p class="item-desc">古早味沙茶濃郁飄香，經典台式家常湯頭；可加蛋 +$15、加麵 +$30。</p>
+            <div class="item-sub" data-sub-en="Pork $170 · Beef/Lamb $175">豬 $170・牛/羊 $175</div>
+            <p class="item-desc" data-desc-en="Fragrant Taiwanese shacha broth—a homestyle classic. Add egg (+$15) or extra noodles (+$30).">古早味沙茶濃郁飄香，經典台式家常湯頭；可加蛋 +$15、加麵 +$30。</p>
             
           </li>
           <li class="menu-item" data-cat="udon" data-search="味噌烏龍麵 Sapporo Miso Udon 溫潤濃郁日式味噌湯底，與 Q 彈讚岐烏龍麵絕配。 豬 $175・牛/羊 $185">
@@ -1499,8 +1574,8 @@
               </div>
               <div class="item-price">$175 / $185</div>
             </div>
-            <div class="item-sub">豬 $175・牛/羊 $185</div>
-            <p class="item-desc">溫潤濃郁日式味噌湯底，與 Q 彈讚岐烏龍麵絕配。</p>
+            <div class="item-sub" data-sub-en="Pork $175 · Beef/Lamb $185">豬 $175・牛/羊 $185</div>
+            <p class="item-desc" data-desc-en="Rich, smooth Japanese miso broth paired with chewy Sanuki udon noodles.">溫潤濃郁日式味噌湯底，與 Q 彈讚岐烏龍麵絕配。</p>
             
           </li>
           <li class="menu-item" data-cat="udon" data-search="麻辣烏龍麵 Pepper-Flavored Spicy Udon 溫潤香麻順口不嗆喉，愛吃辣的首選熱湯麵。 豬 $175・牛/羊 $185">
@@ -1511,9 +1586,9 @@
               </div>
               <div class="item-price">$175 / $185</div>
             </div>
-            <div class="item-sub">豬 $175・牛/羊 $185</div>
-            <p class="item-desc">溫潤香麻順口不嗆喉，愛吃辣的首選熱湯麵。</p>
-            <div class="item-tags"><span class="tag tag-spicy">微辣</span></div>
+            <div class="item-sub" data-sub-en="Pork $175 · Beef/Lamb $185">豬 $175・牛/羊 $185</div>
+            <p class="item-desc" data-desc-en="Aromatic numbing-spicy broth that is warming and smooth, not harsh.">溫潤香麻順口不嗆喉，愛吃辣的首選熱湯麵。</p>
+            <div class="item-tags"><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span></div>
           </li>
           <li class="menu-item" data-cat="udon" data-pop="1" data-search="南瓜烏龍麵 Pumpkin And Milk Udon 香濃順口南瓜牛奶湯底，大人小孩都喜愛的招牌口味。 豬 $175・牛/羊 $185">
             <div class="item-top">
@@ -1523,9 +1598,9 @@
               </div>
               <div class="item-price">$175 / $185</div>
             </div>
-            <div class="item-sub">豬 $175・牛/羊 $185</div>
-            <p class="item-desc">香濃順口南瓜牛奶湯底，大人小孩都喜愛的招牌口味。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="Pork $175 · Beef/Lamb $185">豬 $175・牛/羊 $185</div>
+            <p class="item-desc" data-desc-en="Creamy pumpkin and milk broth—a signature favorite for both adults and kids.">香濃順口南瓜牛奶湯底，大人小孩都喜愛的招牌口味。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="udon" data-search="韓式泡菜烏龍麵 Korean Kimchi Udon 微辣開胃韓式泡菜湯底，料多澎湃喝完暖呼呼。 豬 $175・牛/羊 $185">
             <div class="item-top">
@@ -1535,9 +1610,9 @@
               </div>
               <div class="item-price">$175 / $185</div>
             </div>
-            <div class="item-sub">豬 $175・牛/羊 $185</div>
-            <p class="item-desc">微辣開胃韓式泡菜湯底，料多澎湃喝完暖呼呼。</p>
-            <div class="item-tags"><span class="tag tag-spicy">微辣</span></div>
+            <div class="item-sub" data-sub-en="Pork $175 · Beef/Lamb $185">豬 $175・牛/羊 $185</div>
+            <p class="item-desc" data-desc-en="Mildly spicy, tangy Korean kimchi broth packed with hearty toppings.">微辣開胃韓式泡菜湯底，料多澎湃喝完暖呼呼。</p>
+            <div class="item-tags"><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span></div>
           </li>
           <li class="menu-item" data-cat="udon" data-search="昆布鮮菇烏龍麵（素） Mushrooms Udon (Vegetarian) 清甜昆布湯頭搭配豐富鮮菇與時蔬，素食旅客好評推薦。 無肉素食・換意麵/冬粉 -$10">
             <div class="item-top">
@@ -1547,9 +1622,9 @@
               </div>
               <div class="item-price">$180</div>
             </div>
-            <div class="item-sub">無肉素食・換意麵/冬粉 -$10</div>
-            <p class="item-desc">清甜昆布湯頭搭配豐富鮮菇與時蔬，素食旅客好評推薦。</p>
-            <div class="item-tags"><span class="tag tag-veg">素食可</span></div>
+            <div class="item-sub" data-sub-en="Meat-Free · Swap Noodles/Vermicelli -$10">無肉素食・換意麵/冬粉 -$10</div>
+            <p class="item-desc" data-desc-en="Light kombu seaweed broth loaded with fresh mushrooms and seasonal vegetables. Vegetarian-friendly.">清甜昆布湯頭搭配豐富鮮菇與時蔬，素食旅客好評推薦。</p>
+            <div class="item-tags"><span class="tag tag-veg" data-tag-en="Vegetarian">素食可</span></div>
           </li>
           <li class="menu-item" data-cat="udon" data-pop="1" data-search="（乾拌）骰子豬咖哩烏龍麵 Curry Udon With Diced Pork Cubes 香濃乾拌咖哩包裹 Q 彈烏龍與紮實骰子豬，可免費加特製辣醬。 單一規格・加麵 +$30">
             <div class="item-top">
@@ -1559,9 +1634,9 @@
               </div>
               <div class="item-price">$185</div>
             </div>
-            <div class="item-sub">單一規格・加麵 +$30</div>
-            <p class="item-desc">香濃乾拌咖哩包裹 Q 彈烏龍與紮實骰子豬，可免費加特製辣醬。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="Single Size · Extra Noodles +$30">單一規格・加麵 +$30</div>
+            <p class="item-desc" data-desc-en="Chewy udon tossed dry in rich curry sauce with diced pork cubes. Free house chili sauce available.">香濃乾拌咖哩包裹 Q 彈烏龍與紮實骰子豬，可免費加特製辣醬。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="udon" data-search="骰子豬咖哩飯 Curry Rice With Diced Pork Cubes 同款香濃骰子豬咖哩搭熱騰騰 Q 彈白飯，可選特製辣醬。 單一規格・可調飯量">
             <div class="item-top">
@@ -1571,16 +1646,16 @@
               </div>
               <div class="item-price">$185</div>
             </div>
-            <div class="item-sub">單一規格・可調飯量</div>
-            <p class="item-desc">同款香濃骰子豬咖哩搭熱騰騰 Q 彈白飯，可選特製辣醬。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="Single Size · Free Rice Adjustment">單一規格・可調飯量</div>
+            <p class="item-desc" data-desc-en="Rich diced pork curry served over steaming hot rice. Free rice portion adjustment and optional chili sauce.">同款香濃骰子豬咖哩搭熱騰騰 Q 彈白飯，可選特製辣醬。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
         </ul>
       </div>
       <div class="menu-group" data-group="dumplings">
         <div class="menu-group-head">
-          <h3>加依軒小籠湯包・現蒸蒸物</h3>
-          <span>DUMPLING &amp; STEAMED DISHES（12 道）</span>
+          <h3 data-i18n="grp_dump_h">加依軒小籠湯包・現蒸蒸物</h3>
+          <span data-i18n="grp_dump_s">DUMPLING &amp; STEAMED DISHES（12 道）</span>
         </div>
 
         <ul class="menu-list">
@@ -1592,9 +1667,9 @@
               </div>
               <div class="item-price">$80</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">承襲加依軒手藝，皮薄餡實、湯汁鮮甜，附嫩薑絲與醋醬油。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Inheriting Jia Yi Xuan craft—thin skin, juicy savory broth filling, served with ginger threads and soy-vinegar.">承襲加依軒手藝，皮薄餡實、湯汁鮮甜，附嫩薑絲與醋醬油。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="雞肉湯包 Chicken Dumpling 清爽鮮嫩雞肉內餡，不吃豬肉的朋友也能大口享用爆汁湯包。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1604,9 +1679,9 @@
               </div>
               <div class="item-price">$80</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">清爽鮮嫩雞肉內餡，不吃豬肉的朋友也能大口享用爆汁湯包。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Light, tender chicken soup dumplings—juicy and great for guests who avoid pork.">清爽鮮嫩雞肉內餡，不吃豬肉的朋友也能大口享用爆汁湯包。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="（素）素食蒸餃 Vegetarian Dumpling 清爽鮮蔬餡料現點現蒸，素食友善人氣款。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1616,9 +1691,9 @@
               </div>
               <div class="item-price">$80</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">清爽鮮蔬餡料現點現蒸，素食友善人氣款。</p>
-            <div class="item-tags"><span class="tag tag-veg">素食可</span><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Freshly steamed dumplings packed with crisp vegetables. A vegetarian favorite.">清爽鮮蔬餡料現點現蒸，素食友善人氣款。</p>
+            <div class="item-tags"><span class="tag tag-veg" data-tag-en="Vegetarian">素食可</span><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-pop="1" data-search="打拋豬蒸餃 Basil Chili Pork Dumpling 九層塔與泰式微辣肉餡交織，香氣撲鼻的特色人氣款。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1628,9 +1703,9 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">九層塔與泰式微辣肉餡交織，香氣撲鼻的特色人氣款。</p>
-            <div class="item-tags"><span class="tag tag-spicy">微辣</span><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Aromatic Thai basil and mildly spicy minced pork filling—fragrant house favorite.">九層塔與泰式微辣肉餡交織，香氣撲鼻的特色人氣款。</p>
+            <div class="item-tags"><span class="tag tag-spicy" data-tag-en="Mildly Spicy">微辣</span><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="蝦肉蒸餃 Shrimp Pork Dumpling 鮮甜蝦仁與溫體豬肉餡，咬下海陸雙鮮。 8 粒">
             <div class="item-top">
@@ -1640,9 +1715,9 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">8 粒</div>
-            <p class="item-desc">鮮甜蝦仁與溫體豬肉餡，咬下海陸雙鮮。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs">8 粒</div>
+            <p class="item-desc" data-desc-en="Sweet shrimp blended with fresh Taiwanese pork for a juicy surf-and-turf bite.">鮮甜蝦仁與溫體豬肉餡，咬下海陸雙鮮。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="牛肉蒸餃 Beef Dumpling 濃郁鮮嫩牛肉內餡，肉香飽滿多汁。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1652,9 +1727,9 @@
               </div>
               <div class="item-price">$80</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">濃郁鮮嫩牛肉內餡，肉香飽滿多汁。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Rich, juicy beef filling wrapped in soft handmade dumpling skin.">濃郁鮮嫩牛肉內餡，肉香飽滿多汁。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="高麗菜蒸餃 Pork &amp; Cabbage Dumpling 清脆甘甜高麗菜與鮮肉經典比例，清爽耐吃。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1664,9 +1739,9 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">清脆甘甜高麗菜與鮮肉經典比例，清爽耐吃。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Classic blend of crisp sweet cabbage and savory minced pork—light and comforting.">清脆甘甜高麗菜與鮮肉經典比例，清爽耐吃。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="韭菜蒸餃 Garlic Chives Dumpling 翠綠韭菜香氣十足，內餡飽滿紮實。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1676,9 +1751,9 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">翠綠韭菜香氣十足，內餡飽滿紮實。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Fragrant garlic chives with plump, juicy pork filling.">翠綠韭菜香氣十足，內餡飽滿紮實。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="蔥肉蒸餃 Pork &amp; Onion Dumpling 鮮蔥提味、肉汁清甜，最受歡迎的日常蒸餃。 8 粒｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1688,9 +1763,9 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">8 粒｜Chef&#x27;s Special</div>
-            <p class="item-desc">鮮蔥提味、肉汁清甜，最受歡迎的日常蒸餃。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="8 pcs | Chef&#x27;s Special">8 粒｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Sweet green onions paired with savory pork—our most popular everyday steamed dumpling.">鮮蔥提味、肉汁清甜，最受歡迎的日常蒸餃。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="大口蒸餃 Steamed Dumpling 一籠 10 粒大份量現蒸，飽足實惠。 10 粒">
             <div class="item-top">
@@ -1700,9 +1775,9 @@
               </div>
               <div class="item-price">$65</div>
             </div>
-            <div class="item-sub">10 粒</div>
-            <p class="item-desc">一籠 10 粒大份量現蒸，飽足實惠。</p>
-            <div class="item-tags"><span class="tag tag-steam">現蒸 8–10 分</span></div>
+            <div class="item-sub" data-sub-en="10 pcs">10 粒</div>
+            <p class="item-desc" data-desc-en="Generous steamer basket of 10 freshly steamed dumplings—great value and filling.">一籠 10 粒大份量現蒸，飽足實惠。</p>
+            <div class="item-tags"><span class="tag tag-steam" data-tag-en="Steamed 8–10 min">現蒸 8–10 分</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-pop="1" data-search="鮮蝦河粉 Shrimp Pork Rice Noodle 滑嫩透亮米皮包裹鮮蝦肉餡，淋上鹹甜醬汁滑順入口。 3 條｜Chef&#x27;s Special">
             <div class="item-top">
@@ -1712,9 +1787,9 @@
               </div>
               <div class="item-price">$70</div>
             </div>
-            <div class="item-sub">3 條｜Chef&#x27;s Special</div>
-            <p class="item-desc">滑嫩透亮米皮包裹鮮蝦肉餡，淋上鹹甜醬汁滑順入口。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="3 rolls | Chef&#x27;s Special">3 條｜Chef&#x27;s Special</div>
+            <p class="item-desc" data-desc-en="Silky translucent rice rolls filled with shrimp and pork, drizzled with savory-sweet soy sauce.">滑嫩透亮米皮包裹鮮蝦肉餡，淋上鹹甜醬汁滑順入口。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="dumplings" data-search="酸辣湯餃 Hot And Sour Soup Dumpling 手工蒸餃搭配熱騰騰酸辣湯，湯餃合一暖胃首選。 5 粒">
             <div class="item-top">
@@ -1724,16 +1799,16 @@
               </div>
               <div class="item-price">$70</div>
             </div>
-            <div class="item-sub">5 粒</div>
-            <p class="item-desc">手工蒸餃搭配熱騰騰酸辣湯，湯餃合一暖胃首選。</p>
+            <div class="item-sub" data-sub-en="5 pcs">5 粒</div>
+            <p class="item-desc" data-desc-en="Handmade steamed dumplings served in hot, tangy hot-and-sour soup.">手工蒸餃搭配熱騰騰酸辣湯，湯餃合一暖胃首選。</p>
             
           </li>
         </ul>
       </div>
       <div class="menu-group" data-group="dimsum">
         <div class="menu-group-head">
-          <h3>港式點心</h3>
-          <span>DIM SUM（7 道）</span>
+          <h3 data-i18n="grp_dim_h">港式點心</h3>
+          <span data-i18n="grp_dim_s">DIM SUM（7 道）</span>
         </div>
 
         <ul class="menu-list">
@@ -1745,9 +1820,9 @@
               </div>
               <div class="item-price">$60</div>
             </div>
-            <div class="item-sub">3 粒</div>
-            <p class="item-desc">現蒸軟 Q 外皮包裹紮實肉餡，佐特調醬汁人氣必點。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="3 pcs">3 粒</div>
+            <p class="item-desc" data-desc-en="Soft, chewy steamed Taiwanese rice-flour skin with hearty pork filling and house sauce.">現蒸軟 Q 外皮包裹紮實肉餡，佐特調醬汁人氣必點。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="dimsum" data-search="蟹黃燒賣 Crab And Pork Dumpling 經典港式蟹黃燒賣，鮮香彈牙。 6 粒">
             <div class="item-top">
@@ -1757,8 +1832,8 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">6 粒</div>
-            <p class="item-desc">經典港式蟹黃燒賣，鮮香彈牙。</p>
+            <div class="item-sub" data-sub-en="6 pcs">6 粒</div>
+            <p class="item-desc" data-desc-en="Classic Hong Kong-style crab-roe shumai—savory and springy.">經典港式蟹黃燒賣，鮮香彈牙。</p>
             
           </li>
           <li class="menu-item" data-cat="dimsum" data-search="蝦仁燒賣 Shrimp And Pork Dumpling 鮮甜蝦仁入餡，口感紮實爽脆。 6 粒">
@@ -1769,8 +1844,8 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">6 粒</div>
-            <p class="item-desc">鮮甜蝦仁入餡，口感紮實爽脆。</p>
+            <div class="item-sub" data-sub-en="6 pcs">6 粒</div>
+            <p class="item-desc" data-desc-en="Plump shrimp and pork shumai with a crisp, bouncy texture.">鮮甜蝦仁入餡，口感紮實爽脆。</p>
             
           </li>
           <li class="menu-item" data-cat="dimsum" data-search="白米珍珠丸 Rice Meat Balls (White Rice) 晶瑩糯米包裹多汁肉丸，蒸出淡淡米香。 6 粒">
@@ -1781,8 +1856,8 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">6 粒</div>
-            <p class="item-desc">晶瑩糯米包裹多汁肉丸，蒸出淡淡米香。</p>
+            <div class="item-sub" data-sub-en="6 pcs">6 粒</div>
+            <p class="item-desc" data-desc-en="Juicy pork meatballs coated in fragrant white glutinous rice and steamed to perfection.">晶瑩糯米包裹多汁肉丸，蒸出淡淡米香。</p>
             
           </li>
           <li class="menu-item" data-cat="dimsum" data-search="紫米珍珠丸（黑米） Rice Meat Balls (Purple/Black Rice) Q 彈紫米外衣增添穀物香氣（門市圖卡亦標「黑米珍珠丸」）。 6 粒">
@@ -1793,8 +1868,8 @@
               </div>
               <div class="item-price">$75</div>
             </div>
-            <div class="item-sub">6 粒</div>
-            <p class="item-desc">Q 彈紫米外衣增添穀物香氣（門市圖卡亦標「黑米珍珠丸」）。</p>
+            <div class="item-sub" data-sub-en="6 pcs">6 粒</div>
+            <p class="item-desc" data-desc-en="Pork meatballs rolled in chewy purple/black glutinous rice for a nutty grain aroma.">Q 彈紫米外衣增添穀物香氣（門市圖卡亦標「黑米珍珠丸」）。</p>
             
           </li>
           <li class="menu-item" data-cat="dimsum" data-search="港式叉燒包 Hong Kong Style Barbecued Pork Buns 鬆軟微甜麵皮包著鹹甜濃郁叉燒內餡。 3 粒">
@@ -1805,9 +1880,9 @@
               </div>
               <div class="item-price">$70</div>
             </div>
-            <div class="item-sub">3 粒</div>
-            <p class="item-desc">鬆軟微甜麵皮包著鹹甜濃郁叉燒內餡。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="3 pcs">3 粒</div>
+            <p class="item-desc" data-desc-en="Fluffy, lightly sweet steamed buns filled with savory honey-glazed BBQ pork.">鬆軟微甜麵皮包著鹹甜濃郁叉燒內餡。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="dimsum" data-pop="1" data-search="鮮蝦燒賣 Steamed Shrimp Shumai 櫃檯精選招牌大顆鮮蝦燒賣，飽滿彈牙。 5 粒">
             <div class="item-top">
@@ -1817,16 +1892,16 @@
               </div>
               <div class="item-price">$90</div>
             </div>
-            <div class="item-sub">5 粒</div>
-            <p class="item-desc">櫃檯精選招牌大顆鮮蝦燒賣，飽滿彈牙。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="5 pcs">5 粒</div>
+            <p class="item-desc" data-desc-en="Counter-selected jumbo steamed shrimp shumai—plump, sweet, and springy.">櫃檯精選招牌大顆鮮蝦燒賣，飽滿彈牙。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
         </ul>
       </div>
       <div class="menu-group" data-group="combos">
         <div class="menu-group-head">
-          <h3>蒸滿足・超值組合餐</h3>
-          <span>STEAMED COMBO SETS（6 道）</span>
+          <h3 data-i18n="grp_combo_h">蒸滿足・超值組合餐</h3>
+          <span data-i18n="grp_combo_s">STEAMED COMBO SETS（6 道）</span>
         </div>
 
         <ul class="menu-list">
@@ -1838,9 +1913,9 @@
               </div>
               <div class="item-price">$110</div>
             </div>
-            <div class="item-sub">9 件組合</div>
-            <p class="item-desc">蟹黃燒賣×3 ＋ 蝦仁燒賣×3 ＋ 紫米珍珠丸×2 ＋ 奶黃包×1。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="9-pc Combo">9 件組合</div>
+            <p class="item-desc" data-desc-en="Crab-roe shumai x3, shrimp shumai x3, purple rice pearl ball x2, and custard bun x1.">蟹黃燒賣×3 ＋ 蝦仁燒賣×3 ＋ 紫米珍珠丸×2 ＋ 奶黃包×1。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="combos" data-search="珍珠盒子 Pearl Meatballs Box 白米珍珠丸×4 ＋ 紫米珍珠丸×4 ＋ 奶黃包×1。 9 件組合">
             <div class="item-top">
@@ -1850,8 +1925,8 @@
               </div>
               <div class="item-price">$110</div>
             </div>
-            <div class="item-sub">9 件組合</div>
-            <p class="item-desc">白米珍珠丸×4 ＋ 紫米珍珠丸×4 ＋ 奶黃包×1。</p>
+            <div class="item-sub" data-sub-en="9-pc Combo">9 件組合</div>
+            <p class="item-desc" data-desc-en="White rice pearl ball x4, purple rice pearl ball x4, and custard bun x1.">白米珍珠丸×4 ＋ 紫米珍珠丸×4 ＋ 奶黃包×1。</p>
             
           </li>
           <li class="menu-item" data-cat="combos" data-search="蒸蒸日上餃餃者 Triple Dumpling Feast 蔥肉蒸餃×3 ＋ 韭菜蒸餃×3 ＋ 高麗菜蒸餃×4，三種口味一次滿足。 10 粒三味組合">
@@ -1862,8 +1937,8 @@
               </div>
               <div class="item-price">$90</div>
             </div>
-            <div class="item-sub">10 粒三味組合</div>
-            <p class="item-desc">蔥肉蒸餃×3 ＋ 韭菜蒸餃×3 ＋ 高麗菜蒸餃×4，三種口味一次滿足。</p>
+            <div class="item-sub" data-sub-en="10-pc Trio Combo">10 粒三味組合</div>
+            <p class="item-desc" data-desc-en="Scallion pork x3, garlic chive x3, and cabbage pork x4 steamed dumplings.">蔥肉蒸餃×3 ＋ 韭菜蒸餃×3 ＋ 高麗菜蒸餃×4，三種口味一次滿足。</p>
             
           </li>
           <li class="menu-item" data-cat="combos" data-search="包禮滿意 Sweet Buns &amp; Pearl Set 紫米珍珠丸×1 ＋ 奶黃包×2 ＋ 芝麻包×2，下午茶或飯後甜點最剛好。 5 件點心組合">
@@ -1874,8 +1949,8 @@
               </div>
               <div class="item-price">$70</div>
             </div>
-            <div class="item-sub">5 件點心組合</div>
-            <p class="item-desc">紫米珍珠丸×1 ＋ 奶黃包×2 ＋ 芝麻包×2，下午茶或飯後甜點最剛好。</p>
+            <div class="item-sub" data-sub-en="5-pc Sweet Combo">5 件點心組合</div>
+            <p class="item-desc" data-desc-en="Purple rice pearl ball x1, custard bun x2, and sesame bun x2—ideal afternoon treat.">紫米珍珠丸×1 ＋ 奶黃包×2 ＋ 芝麻包×2，下午茶或飯後甜點最剛好。</p>
             
           </li>
           <li class="menu-item" data-cat="combos" data-search="蔥蝦餃 Scallion, Shrimp &amp; Cabbage Set 蔥肉蒸餃×3 ＋ 蝦肉蒸餃×3 ＋ 高麗菜蒸餃×3。 9 粒組合">
@@ -1886,8 +1961,8 @@
               </div>
               <div class="item-price">$90</div>
             </div>
-            <div class="item-sub">9 粒組合</div>
-            <p class="item-desc">蔥肉蒸餃×3 ＋ 蝦肉蒸餃×3 ＋ 高麗菜蒸餃×3。</p>
+            <div class="item-sub" data-sub-en="9-pc Combo">9 粒組合</div>
+            <p class="item-desc" data-desc-en="Scallion pork x3, shrimp pork x3, and cabbage pork x3 steamed dumplings.">蔥肉蒸餃×3 ＋ 蝦肉蒸餃×3 ＋ 高麗菜蒸餃×3。</p>
             
           </li>
           <li class="menu-item" data-cat="combos" data-search="蔥蝦米 Scallion, Shrimp &amp; Pearl Set 蔥肉蒸餃×3 ＋ 蝦肉蒸餃×3 ＋ 白米珍珠丸×2。 8 件組合">
@@ -1898,16 +1973,16 @@
               </div>
               <div class="item-price">$90</div>
             </div>
-            <div class="item-sub">8 件組合</div>
-            <p class="item-desc">蔥肉蒸餃×3 ＋ 蝦肉蒸餃×3 ＋ 白米珍珠丸×2。</p>
+            <div class="item-sub" data-sub-en="8-pc Combo">8 件組合</div>
+            <p class="item-desc" data-desc-en="Scallion pork x3, shrimp pork x3, and white rice pearl ball x2.">蔥肉蒸餃×3 ＋ 蝦肉蒸餃×3 ＋ 白米珍珠丸×2。</p>
             
           </li>
         </ul>
       </div>
       <div class="menu-group" data-group="soups">
         <div class="menu-group-head">
-          <h3>暖心湯品與港式甜點</h3>
-          <span>SOUPS &amp; DESSERTS（4 道）</span>
+          <h3 data-i18n="grp_soup_h">暖心湯品與港式甜點</h3>
+          <span data-i18n="grp_soup_s">SOUPS &amp; DESSERTS（4 道）</span>
         </div>
 
         <ul class="menu-list">
@@ -1919,9 +1994,9 @@
               </div>
               <div class="item-price">$40</div>
             </div>
-            <div class="item-sub">1 碗</div>
-            <p class="item-desc">酸香開胃、配料豐富，與小籠湯包堪稱絕配。</p>
-            <div class="item-tags"><span class="tag tag-rec">人氣推薦</span></div>
+            <div class="item-sub" data-sub-en="1 Bowl">1 碗</div>
+            <p class="item-desc" data-desc-en="Tangy, hearty hot-and-sour soup—the classic pairing for soup dumplings.">酸香開胃、配料豐富，與小籠湯包堪稱絕配。</p>
+            <div class="item-tags"><span class="tag tag-rec" data-tag-en="Popular">人氣推薦</span></div>
           </li>
           <li class="menu-item" data-cat="soups" data-search="紫菜蛋花湯 Seaweed Egg Drop Soup 清爽家常紫菜蛋花，配丼飯剛剛好。 1 碗">
             <div class="item-top">
@@ -1931,8 +2006,8 @@
               </div>
               <div class="item-price">$35</div>
             </div>
-            <div class="item-sub">1 碗</div>
-            <p class="item-desc">清爽家常紫菜蛋花，配丼飯剛剛好。</p>
+            <div class="item-sub" data-sub-en="1 Bowl">1 碗</div>
+            <p class="item-desc" data-desc-en="Light, homestyle seaweed egg drop soup—great alongside any rice bowl.">清爽家常紫菜蛋花，配丼飯剛剛好。</p>
             
           </li>
           <li class="menu-item" data-cat="soups" data-search="奶黃包 Butter Balls (Custard Bun) 熱蒸香甜綿密奶黃餡，飯後銅板小確幸。 1 粒">
@@ -1943,8 +2018,8 @@
               </div>
               <div class="item-price">$12</div>
             </div>
-            <div class="item-sub">1 粒</div>
-            <p class="item-desc">熱蒸香甜綿密奶黃餡，飯後銅板小確幸。</p>
+            <div class="item-sub" data-sub-en="1 pc">1 粒</div>
+            <p class="item-desc" data-desc-en="Soft steamed bun filled with warm, creamy sweet custard.">熱蒸香甜綿密奶黃餡，飯後銅板小確幸。</p>
             
           </li>
           <li class="menu-item" data-cat="soups" data-search="芝麻包 Sesame Balls (Sesame Bun) 濃郁黑芝麻香醇不膩，溫熱鬆軟。 1 粒">
@@ -1955,8 +2030,8 @@
               </div>
               <div class="item-price">$12</div>
             </div>
-            <div class="item-sub">1 粒</div>
-            <p class="item-desc">濃郁黑芝麻香醇不膩，溫熱鬆軟。</p>
+            <div class="item-sub" data-sub-en="1 pc">1 粒</div>
+            <p class="item-desc" data-desc-en="Fluffy steamed bun filled with rich, smooth black sesame paste.">濃郁黑芝麻香醇不膩，溫熱鬆軟。</p>
             
           </li>
         </ul>
@@ -1967,35 +2042,35 @@
 
     <section id="combo-guide" aria-labelledby="rules-h2">
       <div class="wrap">
-        <h2 id="rules-h2">用餐須知與加點規則</h2>
-        <p class="sec-lead">以下規則依門市實拍紙本菜單整理。</p>
+        <h2 id="rules-h2" data-i18n="rules_h2">用餐須知與加點規則</h2>
+        <p class="sec-lead" data-i18n="rules_lead">以下規則依門市實拍紙本菜單整理。</p>
         <table class="rules-table">
           <thead>
             <tr>
-              <th>項目</th>
-              <th>規則與價格</th>
+              <th data-i18n="rules_th1">項目</th>
+              <th data-i18n="rules_th2">規則與價格</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>肉量加倍（丼飯／烏龍麵）</td>
-              <td>豬肉 +$80、牛肉 +$90、羊肉 +$95</td>
+              <td data-i18n="r1_k">肉量加倍（丼飯／烏龍麵）</td>
+              <td data-i18n="r1_v">豬肉 +$80、牛肉 +$90、羊肉 +$95</td>
             </tr>
             <tr>
-              <td>烏龍麵加料與換麵</td>
-              <td>加蛋 +$15、加麵 +$30、換鍋燒意麵 -$10、換冬粉 -$10</td>
+              <td data-i18n="r2_k">烏龍麵加料與換麵</td>
+              <td data-i18n="r2_v">加蛋 +$15、加麵 +$30、換鍋燒意麵 -$10、換冬粉 -$10</td>
             </tr>
             <tr>
-              <td>丼飯食量福利</td>
-              <td>飯量免費調整（多一點、正常、少一點），請酌量勿浪費</td>
+              <td data-i18n="r3_k">丼飯食量福利</td>
+              <td data-i18n="r3_v">飯量免費調整（多一點、正常、少一點），請酌量勿浪費</td>
             </tr>
             <tr>
-              <td>丼飯飲料銅板加購</td>
-              <td>冬瓜檸檬 $10、麥香紅（奶）$5、生活綠茶 $5</td>
+              <td data-i18n="r4_k">丼飯飲料銅板加購</td>
+              <td data-i18n="r4_v">冬瓜檸檬 $10、麥香紅（奶）$5、生活綠茶 $5</td>
             </tr>
             <tr>
-              <td>現蒸等候與辣醬</td>
-              <td>小籠湯包與蒸餃現點現蒸約 8–10 分鐘；餐點可免費加特製辣醬</td>
+              <td data-i18n="r5_k">現蒸等候與辣醬</td>
+              <td data-i18n="r5_v">小籠湯包與蒸餃現點現蒸約 8–10 分鐘；餐點可免費加特製辣醬</td>
             </tr>
           </tbody>
         </table>
@@ -2004,8 +2079,8 @@
 
     <section class="surface" id="menu-photos" aria-labelledby="mp-h2">
       <div class="wrap">
-        <h2 id="mp-h2">門市雙面紙本菜單實拍</h2>
-        <p class="sec-lead">點擊下方「看原尺寸大圖」可開啟現場原始高解析菜單照片核對。</p>
+        <h2 id="mp-h2" data-i18n="mp_h2">門市雙面紙本菜單實拍</h2>
+        <p class="sec-lead" data-i18n="mp_lead">點擊下方「看原尺寸大圖」可開啟現場原始高解析菜單照片核對。</p>
         <div class="two-col">
           <figure class="gallery-card">
             <img
@@ -2018,8 +2093,8 @@
               decoding="async"
               alt="職人食堂丼飯面實體菜單實拍">
             <figcaption class="gallery-meta">
-              <span>丼飯系列紙本菜單</span>
-              <a class="tap-link" href="images/real/menu_real_donburi.jpg" target="_blank" rel="noopener">看原尺寸大圖</a>
+              <span data-i18n="mp_cap1">丼飯系列紙本菜單</span>
+              <a class="tap-link" href="images/real/menu_real_donburi.jpg" target="_blank" rel="noopener" data-i18n="mp_btn">看原尺寸大圖</a>
             </figcaption>
           </figure>
           <figure class="gallery-card">
@@ -2033,8 +2108,8 @@
               decoding="async"
               alt="職人食堂烏龍麵與加依軒小籠湯包實體菜單實拍">
             <figcaption class="gallery-meta">
-              <span>烏龍麵與湯包紙本菜單</span>
-              <a class="tap-link" href="images/real/menu_real_udon.jpg" target="_blank" rel="noopener">看原尺寸大圖</a>
+              <span data-i18n="mp_cap2">烏龍麵與湯包紙本菜單</span>
+              <a class="tap-link" href="images/real/menu_real_udon.jpg" target="_blank" rel="noopener" data-i18n="mp_btn">看原尺寸大圖</a>
             </figcaption>
           </figure>
         </div>
@@ -2043,8 +2118,8 @@
 
     <section id="space" aria-labelledby="space-h2">
       <div class="wrap">
-        <h2 id="space-h2">店內環境實拍</h2>
-        <p class="sec-lead">用餐完畢請協助將餐具放置回收區，感謝配合。</p>
+        <h2 id="space-h2" data-i18n="space_h2">店內環境實拍</h2>
+        <p class="sec-lead" data-i18n="space_lead">用餐完畢請協助將餐具放置回收區，感謝配合。</p>
         <div class="two-col">
           <figure class="gallery-card">
             <img
@@ -2057,7 +2132,7 @@
               decoding="async"
               alt="職人食堂內用座位區門市實拍">
             <figcaption class="gallery-meta">
-              <span>內用座位區實拍</span>
+              <span data-i18n="space_cap1">內用座位區實拍</span>
             </figcaption>
           </figure>
           <figure class="gallery-card">
@@ -2071,7 +2146,7 @@
               decoding="async"
               alt="職人食堂點餐櫃檯與蒸籠區門市實拍">
             <figcaption class="gallery-meta">
-              <span>櫃檯與點餐區實拍</span>
+              <span data-i18n="space_cap2">櫃檯與點餐區實拍</span>
             </figcaption>
           </figure>
         </div>
@@ -2080,27 +2155,27 @@
 
     <section class="surface" id="visit" aria-labelledby="visit-h2">
       <div class="wrap">
-        <h2 id="visit-h2">營業資訊、地址與電話</h2>
-        <p class="sec-lead">地址、營業時間與市話皆依現場門市門牌、營業時間牌與紙本菜單核實刊登。</p>
+        <h2 id="visit-h2" data-i18n="visit_h2">營業資訊、地址與電話</h2>
+        <p class="sec-lead" data-i18n="visit_lead">地址、營業時間與市話皆依現場門市門牌、營業時間牌與紙本菜單核實刊登。</p>
         <div class="visit-grid">
           <div class="info-box">
-            <h3>門市聯絡資料</h3>
+            <h3 data-i18n="v1_h3">門市聯絡資料</h3>
             <ul class="info-list">
-              <li><strong>店名：</strong>職人食堂（台東 職人食堂／Taitung Shokunin Diner）</li>
-              <li><strong>地址：</strong>950 台東縣台東市中山里安慶街 60 號</li>
-              <li class="tap-row"><strong>電話：</strong><a class="tap-link" href="tel:089342900">089-342900</a></li>
-              <li><strong>付款方式：</strong>現金、LINE Pay、全支付、TWQR</li>
+              <li data-i18n="v_name"><strong>店名：</strong>職人食堂（台東 職人食堂／Taitung Shokunin Diner）</li>
+              <li data-i18n="v_addr"><strong>地址：</strong>950 台東縣台東市中山里安慶街 60 號</li>
+              <li class="tap-row"><strong data-i18n="v_tel_lbl">電話：</strong><a class="tap-link" href="tel:089342900">089-342900</a></li>
+              <li data-i18n="v_pay"><strong>付款方式：</strong>現金、LINE Pay、全支付、TWQR</li>
             </ul>
           </div>
           <div class="info-box">
-            <h3>營業時間（依現場公告牌）</h3>
+            <h3 data-i18n="v2_h3">營業時間（依現場公告牌）</h3>
             <ul class="info-list">
-              <li><strong>午間：</strong>11:00–14:30（最後進場 14:00）</li>
-              <li><strong>晚間：</strong>16:00–20:30（最後進場 20:00）</li>
-              <li><strong>公休日：</strong>星期三固定公休</li>
+              <li data-i18n="v_lunch"><strong>午間：</strong>11:00–14:30（最後進場 14:00）</li>
+              <li data-i18n="v_dinner"><strong>晚間：</strong>16:00–20:30（最後進場 20:00）</li>
+              <li data-i18n="v_closed"><strong>公休日：</strong>星期三固定公休</li>
               <li class="tap-row">
-                <a class="tap-link" href="https://maps.google.com/maps?cid=2490326888156108049" target="_blank" rel="noopener">開啟 Google 地圖</a>
-                <a class="tap-link" href="https://www.facebook.com/profile.php?id=61561543646858&locale=zh_TW" target="_blank" rel="noopener">官方 Facebook</a>
+                <a class="tap-link" href="https://maps.google.com/maps?cid=2490326888156108049" target="_blank" rel="noopener" data-i18n="v_gmaps">開啟 Google 地圖</a>
+                <a class="tap-link" href="https://www.facebook.com/profile.php?id=61561543646858&locale=zh_TW" target="_blank" rel="noopener" data-i18n="v_fb">官方 Facebook</a>
               </li>
             </ul>
           </div>
@@ -2110,22 +2185,22 @@
 
     <section class="faq" id="faq" aria-labelledby="faq-h2">
       <div class="wrap">
-        <h2 id="faq-h2">常見問題</h2>
+        <h2 id="faq-h2" data-i18n="faq_h2">常見問題</h2>
         <details>
-          <summary>有提供素食餐點嗎？</summary>
-          <p>有的。提供「昆布鮮菇烏龍麵（素）」$180（可換鍋燒意麵或冬粉 -$10）與「（素）素食蒸餃（8 粒）」$80。</p>
+          <summary data-i18n="faq1_q">有提供素食餐點嗎？</summary>
+          <p data-i18n="faq1_a">有的。提供「昆布鮮菇烏龍麵（素）」$180（可換鍋燒意麵或冬粉 -$10）與「（素）素食蒸餃（8 粒）」$80。</p>
         </details>
         <details>
-          <summary>小籠湯包與蒸餃要等多久？</summary>
-          <p>所有湯包與蒸餃皆現點現蒸，約需 8–10 分鐘，請保留候餐時間。</p>
+          <summary data-i18n="faq2_q">小籠湯包與蒸餃要等多久？</summary>
+          <p data-i18n="faq2_a">所有湯包與蒸餃皆現點現蒸，約需 8–10 分鐘，請保留候餐時間。</p>
         </details>
         <details>
-          <summary>支援哪些行動支付？</summary>
-          <p>支援現金、LINE Pay、全支付與 TWQR 掃碼付款。</p>
+          <summary data-i18n="faq3_q">支援哪些行動支付？</summary>
+          <p data-i18n="faq3_a">支援現金、LINE Pay、全支付與 TWQR 掃碼付款。</p>
         </details>
         <details>
-          <summary>星期幾公休？最晚幾點可以進場？</summary>
-          <p>星期三固定公休。午間最後進場時間為 14:00、晚間最後進場時間為 20:00。</p>
+          <summary data-i18n="faq4_q">星期幾公休？最晚幾點可以進場？</summary>
+          <p data-i18n="faq4_a">星期三固定公休。午間最後進場時間為 14:00、晚間最後進場時間為 20:00。</p>
         </details>
       </div>
     </section>
@@ -2133,11 +2208,12 @@
 
   <footer>
     <div class="wrap">
-      <p><strong>職人食堂</strong>｜950 台東縣台東市中山里安慶街 60 號｜089-342900</p>
-      <p>本頁面由「生活管家，就醬點！」（寶桑物流生活商行｜統一編號 92428282）協力建置。</p>
+      <p data-i18n="ft_line1"><strong>職人食堂</strong>｜950 台東縣台東市中山里安慶街 60 號｜089-342900</p>
+      <p data-i18n="ft_line2">本頁面由「生活管家，就醬點！」（寶桑物流生活商行｜統一編號 92428282）協力建置。</p>
+      <p class="allergy-note" data-i18n="ft_allergy">※ 英文品項與餐點說明係供外語點餐參考，若有食材過敏、不吃牛／豬或素食飲食需求，請於點餐時主動告知現場人員。</p>
       <div class="footer-links">
-        <a class="tap-link" href="../">返回 Hello Taitung 好店名錄</a>
-        <a class="tap-link" href="#top">回到頂部</a>
+        <a class="tap-link" href="../" data-i18n="ft_dir">返回 Hello Taitung 好店名錄</a>
+        <a class="tap-link" href="#top" data-i18n="ft_top">回到頂部</a>
       </div>
     </div>
   </footer>
@@ -2145,13 +2221,148 @@
   <script>
     (function () {
       'use strict';
+      var TITLE_ZH = document.title;
+      var TITLE_EN = 'Taitung Shokunin Diner | Soup Dumplings, Udon & Grilled Eel Rice — No. 60 Anqing St.';
+      var I18N_EN = {
+  "skip": "Skip to main content",
+  "brand": "Shokunin Diner",
+  "nav_aria": "Main navigation",
+  "nav_menu": "Menu",
+  "nav_photos": "Paper Menu",
+  "nav_space": "Space",
+  "nav_visit": "Visit",
+  "hero_h1": "No. 60 Anqing St., Taitung — Soup Dumplings, Udon & Grilled Eel Rice",
+  "hero_lead": "Freshly steamed xiaolongbao & handmade dumplings inspired by Jia Yi Xuan, alongside Sanuki yakiniku udon, thick-cut Taiwanese air-fried pork chop, and Chihben spring-water black eel donburi.",
+  "hero_meta": "11:00–14:30 (Last entry 14:00) · 16:00–20:30 (Last entry 20:00) · Closed Wednesdays",
+  "hero_cta1": "Browse 53-Item Menu",
+  "hero_cta2": "Address & Hours",
+  "hl_h2": "House Signatures",
+  "hl_lead": "Every dish is cooked or steamed fresh to order. Here are our three local favorites.",
+  "hl1_title": "Grilled Eel Rice (Donburi)",
+  "hl1_desc": "Indoor spring-water black eel from Chihben, Taitung—clean flavor, no fine bones, tender and glossy.",
+  "hl2_title": "Yakiniku Beef Rice Bowl",
+  "hl2_desc": "Seared beef belly with kimchi, sesame broccoli, bamboo shoots, and fried egg. Free rice portion adjustment.",
+  "hl3_title": "Steamed Soup Dumplings (8 pcs)",
+  "hl3_desc": "Freshly steamed in 8–10 minutes with thin skin and rich broth, served with ginger threads and soy-vinegar.",
+  "menu_h2": "Full Bilingual Menu (53 Items)",
+  "menu_lead": "All 53 dish names, English translations, and prices are built directly into this page. Use the category buttons or search bar below to filter quickly.",
+  "filter_aria": "Filter menu by category",
+  "f_all": "All 53",
+  "f_pop": "Popular",
+  "f_donburi": "Rice Bowls 15",
+  "f_udon": "Udon 9",
+  "f_dump": "Dumplings 12",
+  "f_dimsum": "Dim Sum 7",
+  "f_combos": "Combos 6",
+  "f_soups": "Soup & Sweet 4",
+  "search_label": "Search:",
+  "search_ph": "e.g. eel, dumpling, vegetarian, udon",
+  "search_clear": "Clear",
+  "grp_donburi_h": "Rice Bowls / Donburi",
+  "grp_donburi_s": "RICE / DONBURI (15 items)",
+  "ban_donburi_h": "Served Fresh in Deep Bowls · Free Rice Adjustment",
+  "ban_donburi_p": "Standard bowls include your seared or simmered main, Korean kimchi, sesame broccoli, nori shreds, crispy bamboo shoots, fried egg with sweet soy glaze, and sesame scallions (may vary by dish).",
+  "ban_donburi_r": "Double Meat: Pork +$80 · Beef +$90 · Lamb +$95 | Free extra/less rice | Free house chili sauce | Drinks +$5–$10",
+  "grp_udon_h": "Yakiniku Udon Series",
+  "grp_udon_s": "UDON (9 items)",
+  "ban_udon_h": "Hearty Ceramic Bowls · Cooked Fresh to Order",
+  "ban_udon_p": "Includes chewy Sanuki udon, seared meat slices, crab stick, half boiled egg, pork ball, whole shrimp, cabbage, and scallions (vegetarian bowl uses fresh mushrooms and seasonal veggies).",
+  "ban_udon_r": "Extra Meat: Pork +$80 / Beef +$90 / Lamb +$95 | Egg +$15 | Extra Noodles +$30 | Egg Noodles -$10 | Vermicelli -$10",
+  "grp_dump_h": "Soup Dumplings & Steamed Dishes",
+  "grp_dump_s": "DUMPLING & STEAMED DISHES (12 items)",
+  "grp_dim_h": "Hong Kong Dim Sum",
+  "grp_dim_s": "DIM SUM (7 items)",
+  "grp_combo_h": "Steamed Combo Sets",
+  "grp_combo_s": "STEAMED COMBO SETS (6 sets)",
+  "grp_soup_h": "Soups & Sweet Buns",
+  "grp_soup_s": "SOUPS & DESSERTS (4 items)",
+  "rules_h2": "Dining Notes & Add-On Prices",
+  "rules_lead": "Compiled directly from our in-store printed menu.",
+  "rules_th1": "Item",
+  "rules_th2": "Rule & Price",
+  "r1_k": "Double Meat (Rice Bowl / Udon)",
+  "r1_v": "Pork +$80, Beef +$90, Lamb +$95",
+  "r2_k": "Udon Add-Ons & Noodle Swaps",
+  "r2_v": "Add Egg +$15, Extra Noodles +$30, Swap Egg Noodles -$10, Swap Vermicelli -$10",
+  "r3_k": "Free Rice Adjustment (Donburi)",
+  "r3_v": "More / Normal / Less rice at no extra charge—please order what you can finish",
+  "r4_k": "Drink Add-On with Rice Bowls",
+  "r4_v": "Winter Melon Lemon $10, Black Tea (or Milk Tea) $5, Green Tea $5",
+  "r5_k": "Steaming Time & Chili Sauce",
+  "r5_v": "Soup dumplings & steamed dumplings take ~8–10 min fresh to order; free house chili sauce available",
+  "mp_h2": "Printed In-Store Menu Photos",
+  "mp_lead": "Tap \"View Full Size\" to open the original high-resolution photos of our in-store menu.",
+  "mp_cap1": "Rice Bowls Printed Menu",
+  "mp_cap2": "Udon & Dumplings Printed Menu",
+  "mp_btn": "View Full Size",
+  "space_h2": "Inside the Diner",
+  "space_lead": "Please return your trays and utensils to the return station after dining. Thank you!",
+  "space_cap1": "Dining Area",
+  "space_cap2": "Order Counter & Steamer Station",
+  "visit_h2": "Location, Hours & Contact",
+  "visit_lead": "Address, hours, and phone number are verified against our storefront signage and printed menu.",
+  "v1_h3": "Contact Details",
+  "v_name": "<strong>Name:</strong> Taitung Shokunin Diner (職人食堂)",
+  "v_addr": "<strong>Address:</strong> No. 60, Anqing St., Zhongshan Vil., Taitung City 950, Taiwan",
+  "v_tel_lbl": "Phone:",
+  "v_pay": "<strong>Payment:</strong> Cash, LINE Pay, PXPay Plus, TWQR",
+  "v2_h3": "Opening Hours",
+  "v_lunch": "<strong>Lunch:</strong> 11:00–14:30 (Last entry 14:00)",
+  "v_dinner": "<strong>Dinner:</strong> 16:00–20:30 (Last entry 20:00)",
+  "v_closed": "<strong>Closed:</strong> Every Wednesday",
+  "v_gmaps": "Open in Google Maps",
+  "v_fb": "Official Facebook",
+  "faq_h2": "Frequently Asked Questions",
+  "faq1_q": "Do you have vegetarian options?",
+  "faq1_a": "Yes. We offer Vegetarian Kombu Mushroom Udon ($180, swap for egg noodles or vermicelli -$10) and Steamed Vegetarian Dumplings (8 pcs, $80).",
+  "faq2_q": "How long do soup dumplings and steamed dumplings take?",
+  "faq2_a": "All soup dumplings and steamed dumplings are steamed fresh to order and take about 8–10 minutes.",
+  "faq3_q": "Which payment methods do you accept?",
+  "faq3_a": "We accept Cash, LINE Pay, PXPay Plus, and TWQR.",
+  "faq4_q": "What day are you closed? When is last entry?",
+  "faq4_a": "We are closed every Wednesday. Last entry is 14:00 for lunch and 20:00 for dinner.",
+  "ft_line1": "<strong>Taitung Shokunin Diner (職人食堂)</strong> | No. 60, Anqing St., Zhongshan Vil., Taitung City 950, Taiwan | 089-342900",
+  "ft_line2": "Built in collaboration with Life Butler (寶桑物流生活商行 | Tax ID 92428282).",
+  "ft_allergy": "Note: English menu translations are for reference only. Please inform our staff of any food allergies, pork/beef restrictions, or vegetarian needs before ordering.",
+  "ft_dir": "Back to Hello Taitung Directory",
+  "ft_top": "Back to Top"
+};
+
       var filterBtns = document.querySelectorAll('.filter-btn');
       var searchInput = document.getElementById('menu-search');
       var clearBtn = document.getElementById('search-clear');
       var countEl = document.getElementById('menu-count');
       var groups = document.querySelectorAll('.menu-group');
       var allItems = document.querySelectorAll('.menu-item');
+      var langBtns = document.querySelectorAll('.lang-btn');
       var activeFilter = 'all';
+      var currentLang = 'zh';
+
+      // Cache original Chinese content so toggling back to zh is 100% lossless
+      var i18nNodes = document.querySelectorAll('[data-i18n]');
+      i18nNodes.forEach(function (el) {
+        el.setAttribute('data-zh-html', el.innerHTML);
+      });
+      var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+      ariaNodes.forEach(function (el) {
+        el.setAttribute('data-zh-aria', el.getAttribute('aria-label') || '');
+      });
+      var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
+      phNodes.forEach(function (el) {
+        el.setAttribute('data-zh-ph', el.getAttribute('placeholder') || '');
+      });
+      var subNodes = document.querySelectorAll('[data-sub-en]');
+      subNodes.forEach(function (el) {
+        el.setAttribute('data-zh-text', el.textContent);
+      });
+      var descNodes = document.querySelectorAll('[data-desc-en]');
+      descNodes.forEach(function (el) {
+        el.setAttribute('data-zh-text', el.textContent);
+      });
+      var tagNodes = document.querySelectorAll('[data-tag-en]');
+      tagNodes.forEach(function (el) {
+        el.setAttribute('data-zh-text', el.textContent);
+      });
 
       function applyFilter() {
         var q = (searchInput.value || '').trim().toLowerCase();
@@ -2170,7 +2381,49 @@
           var anyVis = g.querySelector('.menu-item:not([hidden])');
           g.hidden = !anyVis;
         });
-        countEl.textContent = '顯示 ' + shown + ' 道';
+        countEl.textContent = currentLang === 'en'
+          ? ('Showing ' + shown + ' items')
+          : ('顯示 ' + shown + ' 道');
+      }
+
+      function setLang(lang, save) {
+        currentLang = (lang === 'en') ? 'en' : 'zh';
+        document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'zh-Hant-TW');
+        document.title = currentLang === 'en' ? TITLE_EN : TITLE_ZH;
+
+        i18nNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (currentLang === 'en' && I18N_EN[key] !== undefined) {
+            el.innerHTML = I18N_EN[key];
+          } else {
+            el.innerHTML = el.getAttribute('data-zh-html');
+          }
+        });
+        ariaNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n-aria');
+          el.setAttribute('aria-label', currentLang === 'en' && I18N_EN[key] ? I18N_EN[key] : el.getAttribute('data-zh-aria'));
+        });
+        phNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n-placeholder');
+          el.setAttribute('placeholder', currentLang === 'en' && I18N_EN[key] ? I18N_EN[key] : el.getAttribute('data-zh-ph'));
+        });
+        subNodes.forEach(function (el) {
+          el.textContent = currentLang === 'en' ? el.getAttribute('data-sub-en') : el.getAttribute('data-zh-text');
+        });
+        descNodes.forEach(function (el) {
+          el.textContent = currentLang === 'en' ? el.getAttribute('data-desc-en') : el.getAttribute('data-zh-text');
+        });
+        tagNodes.forEach(function (el) {
+          el.textContent = currentLang === 'en' ? el.getAttribute('data-tag-en') : el.getAttribute('data-zh-text');
+        });
+        langBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === currentLang ? 'true' : 'false');
+        });
+
+        if (save) {
+          try { localStorage.setItem('shokunin_lang', currentLang); } catch (e) {}
+        }
+        applyFilter();
       }
 
       filterBtns.forEach(function (btn) {
@@ -2191,6 +2444,27 @@
         });
         applyFilter();
       });
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      // Initial language: URL ?lang= takes priority, then localStorage, default zh
+      var initial = 'zh';
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var ql = (sp.get('lang') || '').toLowerCase();
+        if (ql === 'en' || ql === 'zh') {
+          initial = ql;
+        } else {
+          var saved = localStorage.getItem('shokunin_lang');
+          if (saved === 'en' || saved === 'zh') initial = saved;
+        }
+      } catch (e) {}
+      if (initial === 'en') {
+        setLang('en', false);
+      }
     })();
   </script>
 </body>
